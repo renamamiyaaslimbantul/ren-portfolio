@@ -1,0 +1,33 @@
+---
+import { SITE } from "../data/site";
+const year = new Date().getFullYear();
+---
+
+<footer class="mt-24 border-t border-line">
+  <div class="mx-auto flex max-w-6xl flex-col items-start justify-between gap-4 px-6 py-8 text-xs text-ink-muted sm:flex-row sm:items-center">
+    <p class="font-mono">
+      © {year} {SITE.name} · Built with Astro & Tailwind CSS · Hosted on Netlify
+    </p>
+    <div class="flex items-center gap-5">
+      <a
+        href={SITE.githubUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-ink"
+      >
+        GitHub
+      </a>
+      <a
+        href={SITE.discordUrl}
+        target="_blank"
+        rel="noopener noreferrer"
+        class="transition-colors hover:text-ink"
+      >
+        Discord
+      </a>
+      <a href="/#top" class="font-mono transition-colors hover:text-ink">
+        ↑ Top
+      </a>
+    </div>
+  </div>
+</footer>

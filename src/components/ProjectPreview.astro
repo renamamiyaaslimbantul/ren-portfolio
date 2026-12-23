@@ -1,0 +1,177 @@
+---
+interface Props {
+  kind: "serein" | "secretscan" | "pesenwa" | "eventhub" | "anivault";
+}
+
+const { kind } = Astro.props;
+---
+
+{
+  kind === "serein" && (
+    <div class="relative overflow-hidden rounded-lg border border-line bg-[#0c0c0f] p-4 font-mono text-[11px] leading-relaxed">
+      <div class="mb-3 flex items-center justify-between border-b border-line pb-2.5">
+        <div class="flex items-center gap-2">
+          <span class="h-2 w-2 rounded-full bg-merged" />
+          <span class="text-ink">ViceVerse-cz/Serein</span>
+        </div>
+        <span class="rounded border border-merged/30 bg-merged/10 px-1.5 py-0.5 text-[10px] text-merged">
+          7 merged
+        </span>
+      </div>
+      <div class="space-y-2 text-ink-secondary">
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate"><span class="text-ink-muted">#1413</span> fix(voice): Stage transport encryption</span>
+          <span class="shrink-0 text-accent">+2175</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate"><span class="text-ink-muted">#1364</span> feat(voice): Discord Stage channels</span>
+          <span class="shrink-0 text-accent">+5577</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate"><span class="text-ink-muted">#1331</span> feat(profile): per-server editing</span>
+          <span class="shrink-0 text-accent">+2784</span>
+        </div>
+        <div class="flex items-center justify-between gap-2">
+          <span class="truncate"><span class="text-ink-muted">#1381</span> feat(ui): blurred spoiler media</span>
+          <span class="shrink-0 text-accent">+771</span>
+        </div>
+        <div class="flex items-center justify-between gap-2 border-t border-line/70 pt-2 text-[10px] text-ink-muted">
+          <span>+ 3 more merged PRs (#1404, #1403, #1346)</span>
+          <span class="text-accent">Rust</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === "secretscan" && (
+    <div class="flex min-h-[236px] flex-col overflow-hidden rounded-lg border border-line bg-[#0c0c0f] font-mono text-[10.5px] leading-[1.45] md:h-[236px]">
+      <div class="flex items-center justify-between border-b border-line bg-surface px-3.5 py-2">
+        <div class="flex items-center gap-1.5">
+          <span class="h-2 w-2 rounded-full bg-[#3f3f49]" />
+          <span class="h-2 w-2 rounded-full bg-[#3f3f49]" />
+          <span class="h-2 w-2 rounded-full bg-[#3f3f49]" />
+        </div>
+        <span class="text-[10px] text-ink-muted">powershell — secretscan</span>
+      </div>
+      <div class="flex flex-1 flex-col justify-center space-y-0.5 px-3.5 py-3">
+        <p class="truncate text-ink"><span class="text-accent">&gt;</span> .\secretscan.exe scan .\src --output json</p>
+        <p class="text-ink-muted">{"{"}</p>
+        <p class="pl-3 text-ink-secondary">"files_scanned": <span class="text-ink">142</span>,</p>
+        <p class="pl-3 text-ink-secondary">"findings": [{"{"}</p>
+        <p class="truncate pl-6 text-ink-secondary">"type": <span class="text-amber-300">"API Key"</span>, "confidence": <span class="text-accent">96</span>,</p>
+        <p class="truncate pl-6 text-ink-secondary">"snippet": <span class="text-ink">"API_KEY = \"sk-****\""</span></p>
+        <p class="pl-3 text-ink-secondary">{"}"}],</p>
+        <p class="pl-3 text-ink-secondary">"passed": <span class="text-danger">false</span> <span class="text-ink-muted">// exit code 1</span></p>
+        <p class="text-ink-muted">{"}"}</p>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === "pesenwa" && (
+    <div class="flex min-h-[236px] flex-col justify-center overflow-hidden rounded-lg border border-line bg-[#0c0c0f] p-4 font-mono text-[11px] md:h-[236px]">
+      <div class="grid grid-cols-12 gap-3">
+        <div class="col-span-8 space-y-2 rounded-md border border-line bg-surface p-2.5">
+          <div class="flex items-center justify-between text-[10px]">
+            <span class="font-medium text-ink">/w/warung-jogja</span>
+            <span class="rounded bg-accent/15 px-1.5 py-0.5 text-accent">Meja 04</span>
+          </div>
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between rounded border border-line/80 bg-[#0d0d10] px-2 py-1.5">
+              <span class="text-ink-secondary">Gudeg Komplit</span>
+              <span class="text-ink">Rp22k</span>
+            </div>
+            <div class="flex items-center justify-between rounded border border-line/80 bg-[#0d0d10] px-2 py-1.5">
+              <span class="text-ink-secondary">Wedang Uwuh</span>
+              <span class="text-ink">Rp8k</span>
+            </div>
+          </div>
+          <div class="rounded bg-accent/15 px-2 py-1 text-center text-[10px] text-accent">
+            Send order → wa.me
+          </div>
+        </div>
+        <div class="col-span-4 flex flex-col items-center justify-center rounded-md border border-line bg-surface p-2.5">
+          <div class="grid h-14 w-14 grid-cols-5 grid-rows-5 gap-0.5 rounded bg-ink p-1">
+            <span class="col-span-2 row-span-2 rounded-[1px] bg-bg" />
+            <span class="bg-transparent" />
+            <span class="col-span-2 row-span-2 rounded-[1px] bg-bg" />
+            <span class="bg-bg" />
+            <span class="bg-bg" />
+            <span class="bg-transparent" />
+            <span class="bg-bg" />
+            <span class="bg-bg" />
+            <span class="col-span-2 row-span-2 rounded-[1px] bg-bg" />
+            <span class="bg-bg" />
+            <span class="bg-transparent" />
+            <span class="bg-bg" />
+          </div>
+          <span class="mt-2 text-[9px] text-ink-muted">QR · Table 04</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === "eventhub" && (
+    <div class="flex min-h-[164px] flex-col justify-center overflow-hidden rounded-lg border border-line bg-[#0c0c0f] p-3.5 font-mono text-[11px]">
+      <div class="mb-2.5 flex items-center justify-between text-[10px] text-ink-muted">
+        <span>API Request Pipeline</span>
+        <span class="text-accent">PHP 8.2 MVC</span>
+      </div>
+      <div class="flex items-center gap-1.5 text-[10px]">
+        <span class="rounded border border-line bg-surface px-2 py-1 text-ink">Client</span>
+        <span class="text-ink-muted">→</span>
+        <span class="rounded border border-accent/30 bg-accent/10 px-2 py-1 text-accent">JWT MW</span>
+        <span class="text-ink-muted">→</span>
+        <span class="rounded border border-line bg-surface px-2 py-1 text-ink">Router</span>
+        <span class="text-ink-muted">→</span>
+        <span class="rounded border border-line bg-surface px-2 py-1 text-ink-secondary">MySQL</span>
+      </div>
+      <div class="mt-3 space-y-1.5 border-t border-line/80 pt-2.5 text-[10px]">
+        <div class="flex items-center justify-between">
+          <span><span class="text-accent">POST</span> <span class="text-ink-secondary">/api/events/:id/register</span></span>
+          <span class="text-ink-muted">201</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span><span class="text-sky-300">GET</span> <span class="text-ink-secondary">/api/events?status=open</span></span>
+          <span class="text-ink-muted">200</span>
+        </div>
+        <div class="flex items-center justify-between">
+          <span><span class="text-amber-300">PATCH</span> <span class="text-ink-secondary">/api/registrations/:id</span></span>
+          <span class="text-ink-muted">RBAC</span>
+        </div>
+      </div>
+    </div>
+  )
+}
+
+{
+  kind === "anivault" && (
+    <div class="flex min-h-[164px] flex-col justify-center overflow-hidden rounded-lg border border-line bg-[#0c0c0f] p-3.5 font-mono text-[11px]">
+      <div class="mb-2.5 flex items-center justify-between rounded-md border border-line bg-surface px-2.5 py-1.5 text-[10px]">
+        <span class="text-ink-muted">Search anime titles...</span>
+        <span class="text-accent">Jikan v4</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2">
+        {[
+          { score: "9.1", tag: "TV", bar: "w-3/4" },
+          { score: "8.8", tag: "Movie", bar: "w-2/3" },
+          { score: "8.6", tag: "Airing", bar: "w-4/5" },
+        ].map((card) => (
+          <div class="rounded-md border border-line bg-surface p-2">
+            <div class="mb-2 flex h-11 items-end justify-between rounded bg-gradient-to-br from-[#1f2430] to-[#121216] p-1.5">
+              <span class="rounded bg-bg/80 px-1 text-[9px] text-ink-secondary">{card.tag}</span>
+              <span class="text-[9px] text-accent">★ {card.score}</span>
+            </div>
+            <div class={`h-1.5 rounded bg-ink-muted/35 ${card.bar}`} />
+            <div class="mt-1 h-1 w-1/2 rounded bg-ink-muted/20" />
+          </div>
+        ))}
+      </div>
+    </div>
+  )
+}

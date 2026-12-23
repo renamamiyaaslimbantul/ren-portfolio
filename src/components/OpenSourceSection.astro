@@ -1,0 +1,74 @@
+---
+import { SEREIN_PRS, SEREIN_TOTALS } from "../data/projects";
+---
+
+<section id="open-source" class="mx-auto max-w-6xl scroll-mt-20 border-t border-line px-6 py-20 md:py-24">
+  <div class="reveal flex flex-col justify-between gap-4 md:flex-row md:items-end">
+    <div>
+      <p class="font-mono text-xs uppercase tracking-[0.16em] text-merged">02 / Open Source Log</p>
+      <h2 class="mt-3 text-3xl font-semibold tracking-[-0.03em] text-ink sm:text-4xl">
+        Merged pull requests in Serein.
+      </h2>
+      <p class="mt-3 max-w-xl text-sm leading-relaxed text-ink-secondary">
+        Upstream contributions accepted into <a href="https://github.com/ViceVerse-cz/Serein" target="_blank" rel="noopener noreferrer" class="font-mono text-ink underline decoration-line-strong underline-offset-4 hover:decoration-accent">ViceVerse-cz/Serein</a>, a native Rust Discord client with {SEREIN_TOTALS.stars} GitHub stars.
+      </p>
+    </div>
+
+    <div class="flex items-center gap-4 font-mono text-xs">
+      <span class="text-accent">+{SEREIN_TOTALS.additions.toLocaleString("en-US")}</span>
+      <span class="text-danger">-{SEREIN_TOTALS.deletions.toLocaleString("en-US")}</span>
+      <span class="text-ink-muted">across {SEREIN_TOTALS.prs} PRs</span>
+    </div>
+  </div>
+
+  <div class="reveal mt-8 overflow-hidden rounded-2xl border border-line bg-surface/80">
+    <div class="hidden grid-cols-12 border-b border-line bg-[#141418] px-5 py-3 font-mono text-[11px] uppercase tracking-wider text-ink-muted md:grid">
+      <span class="col-span-2">PR</span>
+      <span class="col-span-6">Change</span>
+      <span class="col-span-2 text-right">Diff</span>
+      <span class="col-span-2 text-right">Merged</span>
+    </div>
+
+    <ul class="divide-y divide-line">
+      {
+        SEREIN_PRS.map((pr) => (
+          <li>
+            <a
+              href={pr.url}
+              target="_blank"
+              rel="noopener noreferrer"
+              class="group grid grid-cols-1 gap-2 px-5 py-4 transition-colors hover:bg-surface-elevated md:grid-cols-12 md:items-center md:gap-4"
+            >
+              <div class="flex items-center gap-2.5 md:col-span-2">
+                <svg class="h-4 w-4 shrink-0 text-merged" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">
+                  <path d="M5.45 5.154A4.25 4.25 0 0 0 9.25 7.5h1.378a2.251 2.251 0 1 1 0 1.5H9.25A5.734 5.734 0 0 1 5 7.123v3.505a2.25 2.25 0 1 1-1.5 0V5.372a2.25 2.25 0 1 1 1.95-.218ZM4.25 13.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5Zm8.5-4.5a.75.75 0 1 0 0-1.5.75.75 0 0 0 0 1.5ZM5 3.25a.75.75 0 1 0 0 .005V3.25Z" />
+                </svg>
+                <span class="font-mono text-xs font-medium text-ink">#{pr.number}</span>
+              </div>
+
+              <div class="md:col-span-6">
+                <p class="text-sm text-ink transition-colors group-hover:text-accent">
+                  <span class="font-mono text-xs text-ink-muted">{pr.type}({pr.scope}):</span>{" "}
+                  {pr.title}
+                </p>
+                <p class="mt-0.5 font-mono text-[11px] text-ink-muted md:hidden">
+                  {pr.files} files · <span class="text-accent">+{pr.additions.toLocaleString("en-US")}</span> / <span class="text-danger">-{pr.deletions}</span> · {pr.mergedDate}
+                </p>
+              </div>
+
+              <div class="hidden text-right font-mono text-xs md:col-span-2 md:block">
+                <span class="text-accent">+{pr.additions.toLocaleString("en-US")}</span>
+                <span class="mx-1 text-ink-muted">/</span>
+                <span class="text-danger">-{pr.deletions}</span>
+              </div>
+
+              <div class="hidden text-right font-mono text-xs text-ink-muted md:col-span-2 md:block">
+                {pr.mergedDate}
+              </div>
+            </a>
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
